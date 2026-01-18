@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  head:
+    build:
+      context: .
+      dockerfile: Dockerfile.head
+    ports:
+      - "50051:50051"
+    environment:
+      - MINIRAY_HEAD_PORT=50051
+    networks:
+      - miniray-net
+
+  worker-1:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      - MINIRAY_HEAD_ADDRESS=head:50051
+      - MINIRAY_WORKER_PORT=50052
+      - MINIRAY_CPU=4
+      - MINIRAY_GPU=0
+    depends_on:
+      - head
+    networks:
+      - miniray-net
+
+  worker-2:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    environment:
+      - MINIRAY_HEAD_ADDRESS=head:50051
+      - MINIRAY_WORKER_PORT=50052
+      - MINIRAY_CPU=4
+      - MINIRAY_GPU=1
+    depends_on:
+      - head
+    networks:
+      - miniray-net
+
+networks:
+  miniray-net:
+    driver: bridge

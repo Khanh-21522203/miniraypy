@@ -1,0 +1,8 @@
+head:
+  port: 50051
+  heartbeat_timeout: 3.0
+  max_retries: 3
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

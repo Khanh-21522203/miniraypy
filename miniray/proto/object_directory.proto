@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package miniray.directory;
+
+service ObjectDirectory {
+  rpc GetObjectLocations(GetObjectLocationsRequest) returns (GetObjectLocationsResponse);
+  rpc RegisterObject(RegisterObjectRequest) returns (RegisterObjectResponse);
+}
+
+message GetObjectLocationsRequest {
+  string object_id = 1;
+}
+
+message GetObjectLocationsResponse {
+  repeated string worker_ids = 1;
+}
+
+message RegisterObjectRequest {
+  string object_id = 1;
+  string worker_id = 2;
+}
+
+message RegisterObjectResponse {
+  bool ok = 1;
+}

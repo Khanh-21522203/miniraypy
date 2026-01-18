@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package miniray.object;
+
+service ObjectService {
+  rpc PullObject(PullObjectRequest) returns (stream ObjectChunk);
+}
+
+message PullObjectRequest {
+  string object_id = 1;
+}
+
+message ObjectChunk {
+  string object_id = 1;
+  bytes data = 2;
+  bool eof = 3;
+}

@@ -1,0 +1,13 @@
+worker:
+  head_address: "localhost:50051"
+  port: 50052
+  heartbeat_interval: 1.0
+  max_concurrent_tasks: 4
+
+resources:
+  CPU: 4
+  GPU: 0
+
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

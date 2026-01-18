@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package miniray.node;
+
+service NodeManager {
+  rpc RegisterWorker(RegisterWorkerRequest) returns (RegisterWorkerResponse);
+  rpc Heartbeat(stream HeartbeatRequest) returns (stream HeartbeatResponse);
+}
+
+message RegisterWorkerRequest {
+  string worker_id = 1;
+  string ip = 2;
+  int32 port = 3;
+  map<string, double> total_resources = 4;
+}
+
+message RegisterWorkerResponse {
+  bool accepted = 1;
+}
+
+message HeartbeatRequest {
+  string worker_id = 1;
+  map<string, double> available_resources = 2;
+}
+
+message HeartbeatResponse {
+  bool ok = 1;
+}
